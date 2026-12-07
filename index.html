@@ -385,7 +385,7 @@ document.addEventListener('keydown',e=>{
   const nodes=[backPill,...panel.querySelectorAll('a[href],button:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(el=>!el.hidden&&el.getClientRects().length&&el.getAttribute('aria-disabled')!=='true');
   if(nodes.length){const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
  }
- if(e.key==='Escape'&&mode!=='room'){close();return;}if(mode==='book'){if(e.key==='ArrowRight')cycleProject(1);if(e.key==='ArrowLeft')cycleProject(-1);}if(mode==='room'&&e.key.toLowerCase()==='l')toggleLight();});
+ if(e.key==='Escape'&&mode!=='room'){close();return;}if(mode==='book'&&e.target!==jump){if(e.key==='ArrowRight')cycleProject(1);if(e.key==='ArrowLeft')cycleProject(-1);}if(mode==='room'&&e.key.toLowerCase()==='l')toggleLight();});
 // Let testers assert lifecycle without exposing developer state in the rendered UI.
 window.__portfolioDebug={get mode(){return mode;},get camera(){return {...camera};},get project(){return selected;},get night(){return targetNight;},openBook:(index)=>openBook(index,allTargets.find(t=>t.index===index)||allTargets[0]),close};
 })();
